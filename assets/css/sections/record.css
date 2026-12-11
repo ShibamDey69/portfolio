@@ -1,0 +1,25 @@
+/* Track record: timeline + education */
+
+.record{display:grid;gap:44px}
+@media (min-width:940px){.record{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;align-items:start}}
+.log{display:grid;gap:26px;padding-left:34px;border-left:4px solid var(--fg)}
+.log li{
+  position:relative;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:12px;
+  box-shadow:var(--sh);padding:20px 22px 22px;display:grid;gap:8px;
+}
+.log li::before{content:"";position:absolute;left:-49px;top:26px;width:22px;height:22px;background:var(--pink);border:var(--bw) solid var(--ink)}
+.log li:nth-child(2)::before{background:var(--blue)}
+.log li:nth-child(3)::before{background:var(--mint)}
+.log li:nth-child(4)::before{background:var(--yellow)}
+.date{
+  justify-self:start;font:700 .72rem/1 var(--mono);font-stretch:85%;
+  background:var(--ink);color:var(--yellow);padding:.5em .7em;border-radius:6px;
+}
+.log h3,.edu h3{font:800 1.4rem/1.1 var(--sans);letter-spacing:-.02em}
+.edu-col{display:grid;gap:26px}
+@media (min-width:940px){.edu-col{position:sticky;top:calc(var(--nav-h) + 28px)}}
+.edu{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:12px;box-shadow:var(--sh);padding:20px 22px 22px;display:grid;gap:8px}
+.edu:nth-child(1){background:var(--yellow);transform:rotate(1deg)}
+.edu:nth-child(2){background:var(--mint);transform:rotate(-1deg)}
+.edu .date{color:var(--paper)}
+.edu p{font-weight:600}

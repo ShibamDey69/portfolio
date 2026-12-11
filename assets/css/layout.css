@@ -1,0 +1,52 @@
+/* Sticky navigation */
+
+.nav{
+  position:sticky;top:0;z-index:50;height:var(--nav-h);
+  background:var(--paper);color:var(--ink);border-bottom:var(--bw) solid var(--ink);
+}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand b{
+  display:grid;place-items:center;width:40px;height:40px;
+  background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:8px;
+  box-shadow:3px 3px 0 var(--ink);font-size:1.05rem;transform:rotate(-4deg);
+  transition:transform .2s ease;
+}
+.brand:hover b{transform:rotate(6deg)}
+
+.links{display:flex;align-items:center;gap:6px}
+.links a:not(.btn){
+  text-decoration:none;font-weight:700;padding:.55em .8em;border-radius:8px;border:2px solid transparent;
+}
+.links a:not(.btn):hover,
+.links a[aria-current="true"]{border-color:var(--ink);background:var(--yellow)}
+.links .btn{margin-left:8px;padding:.65em 1em}
+.links .btn:hover{background:var(--pink)}
+
+.pal-btn{
+  display:inline-flex;align-items:center;gap:.6em;cursor:pointer;
+  font:700 .88rem/1 var(--sans);color:var(--ink);
+  padding:.55em .7em;border:2px solid var(--ink);border-radius:8px;background:var(--paper);
+  margin-left:4px;transition:background .12s;
+}
+.pal-btn:hover{background:var(--mint)}
+
+.menu-btn{display:none}
+.progress{position:absolute;left:0;right:0;bottom:-8px;height:8px;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--pink);border-block:2px solid var(--ink);transform-origin:left;transform:scaleX(0)}
+
+@media (max-width:760px){
+  .menu-btn{display:inline-flex;padding:.6em .9em}
+  .links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--paper);border-bottom:var(--bw) solid var(--ink);
+    padding:10px var(--pad) 18px;display:none;
+  }
+  .links.open{display:flex}
+  .links a:not(.btn){padding:.9em .4em;border-radius:0;border-width:0 0 2px 0;border-color:var(--ink)}
+  .links a:not(.btn):hover,.links a[aria-current="true"]{background:var(--yellow)}
+  .links .btn{margin:14px 0 0;border-width:var(--bw)}
+  .pal-btn{margin:10px 0 0;justify-content:space-between;padding:.9em .6em}
+  .pal-btn kbd{display:none}
+}

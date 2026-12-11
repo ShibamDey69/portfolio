@@ -1,0 +1,62 @@
+/* Reset, typography, focus and page-level utilities */
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+}
+html.pal-open{overflow:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);
+  background-size:24px 24px;
+  color:var(--fg);
+  font:500 1.05rem/1.6 var(--sans);
+  overflow-x:clip;
+  transition:background-color .35s ease,color .35s ease;
+}
+body.booting{overflow:hidden}
+
+[hidden]{display:none !important}
+img,svg,canvas{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+p{max-width:62ch}
+button{font:inherit}
+::selection{background:var(--ink);color:var(--yellow)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+
+.wrap{width:min(1180px,calc(100% - 2*var(--pad)));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{
+  position:absolute;left:12px;top:-80px;z-index:300;
+  background:var(--yellow);color:var(--ink);border:var(--bw) solid var(--ink);
+  padding:10px 14px;font-weight:700;border-radius:8px;
+}
+.skip:focus{top:12px}
+
+/* section scaffolding shared by every block */
+section.block{padding:clamp(64px,9vw,112px) 0 0}
+.h2{
+  display:inline-block;color:var(--ink);
+  font:800 clamp(2.3rem,6vw,4.4rem)/.95 var(--sans);letter-spacing:-.035em;
+  padding:.14em .3em .2em;
+  border:var(--bw) solid var(--ink);border-radius:12px;box-shadow:var(--sh);
+}
+.h2.r1{transform:rotate(-1.2deg)}
+.h2.r2{transform:rotate(1deg)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:clamp(30px,4vw,48px)}
+.sec-note{font-weight:600;max-width:40ch}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}

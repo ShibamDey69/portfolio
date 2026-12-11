@@ -1,0 +1,46 @@
+/* Design tokens: colors, type, spacing, shadows, themes.
+   Every other stylesheet reads from here, so a theme swap is just a few variables. */
+
+:root{
+  --ink:#000;
+  --paper:#fff;
+
+  /* page-level (these change per theme) */
+  --bg:#D9D2FF;
+  --dot:rgba(0,0,0,.17);
+  --fg:#000;
+  --shadow:#000;
+  --focus:#000;
+  --name-shadow:#000;
+
+  /* brand palette */
+  --pink:#FF6FB5;
+  --yellow:#FFE14D;
+  --blue:#5B8CFF;
+  --mint:#5EEAA6;
+  --orange:#FF9A4A;
+  --indigo:#1E1A4D;
+
+  --bw:3px;
+  --sh-sm:4px 4px 0 var(--shadow);
+  --sh:6px 6px 0 var(--shadow);
+  --sh-lg:10px 10px 0 var(--shadow);
+
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"Martian Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --pad:clamp(16px,4vw,40px);
+  --nav-h:68px;
+  --pop:cubic-bezier(.2,1.5,.35,1);
+}
+
+:root[data-theme="sunset"]{--bg:#FFCFA3}
+:root[data-theme="mint"]{--bg:#B7F1D6}
+:root[data-theme="night"]{
+  --bg:#150F3B;
+  --dot:rgba(255,255,255,.11);
+  --fg:#fff;
+  --shadow:#FFE14D;
+  --focus:#FFE14D;
+  --name-shadow:#fff;
+}

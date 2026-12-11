@@ -1,0 +1,80 @@
+/* Interactive terminal */
+
+.term{
+  background:var(--indigo);color:#EDEBFF;
+  border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:var(--sh-lg);overflow:hidden;
+  font:400 .82rem/1.65 var(--mono);font-stretch:85%;
+}
+.term :focus-visible{outline-color:var(--yellow)}
+.term-bar{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:var(--yellow);border-bottom:var(--bw) solid var(--ink);color:var(--ink);
+  font:700 .78rem/1 var(--mono);font-stretch:85%;
+}
+.term-bar i{width:14px;height:14px;border:2px solid var(--ink);background:var(--paper);display:block}
+.term-bar i:nth-child(2){background:var(--pink)}
+.term-bar i:nth-child(3){background:var(--mint)}
+.term-bar span{margin-left:8px}
+.term-bar em{margin-left:auto;font-style:normal;opacity:.7;font-weight:600}
+
+.term-out{
+  height:clamp(300px,46vh,380px);overflow:auto;padding:16px 16px 20px;cursor:text;
+  scrollbar-width:thin;scrollbar-color:var(--pink) transparent;overscroll-behavior:contain;
+}
+.ln{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.65em}
+.ln.in{animation:lnIn .16s ease-out both}
+@keyframes lnIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.t-o{color:var(--orange)} .t-p{color:var(--pink)} .t-g{color:var(--mint)} .t-y{color:var(--yellow)} .t-d{color:#A7A1E0} .t-b{color:#8DB0FF}
+.term a{color:var(--mint);text-underline-offset:3px}
+.term a:hover{color:var(--yellow)}
+.term .cmd{
+  font:inherit;font-stretch:inherit;padding:0;background:none;border:0;cursor:pointer;
+  color:var(--mint);text-decoration:underline dotted;text-underline-offset:4px;
+}
+.term .cmd:hover{color:var(--yellow);text-decoration-style:solid}
+
+.term-form{display:flex;align-items:center;gap:.6ch}
+.prompt{flex:none;color:var(--pink);white-space:nowrap}
+.prompt .p-short{display:none}
+.field{position:relative;flex:1;min-width:0;display:block;height:1.65em}
+.ghost{position:absolute;inset:0;white-space:pre;overflow:hidden;pointer-events:none;line-height:inherit}
+.ghost i{font-style:normal;visibility:hidden}
+.ghost b{font-weight:400;color:#8F89D6}
+.field input{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+  background:transparent;border:0;border-radius:0;outline:none;
+  color:inherit;font:inherit;font-stretch:inherit;line-height:inherit;caret-color:var(--mint);
+}
+.field input:read-only{caret-color:transparent}
+.tab-btn{
+  flex:none;cursor:pointer;font:700 .66rem/1 var(--mono);font-stretch:85%;
+  padding:.45em .6em;border:2px solid var(--mint);border-radius:6px;background:transparent;color:var(--mint);
+}
+.tab-btn:hover{background:var(--mint);color:var(--indigo)}
+
+.cmds{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cmds button{
+  font:600 .74rem/1 var(--mono);font-stretch:85%;
+  padding:.65em .9em;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer;
+  transition:transform .1s,box-shadow .1s,background .1s;
+}
+.cmds button:hover{background:var(--mint);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.cmds button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+
+/* inline "video" playing inside the terminal */
+.tvbox{margin:8px 0 10px;max-width:480px}
+.tv-cap{display:flex;justify-content:space-between;gap:12px;font-size:.7rem;color:var(--yellow);margin-bottom:6px}
+.tv-cap span:last-child{color:#A7A1E0}
+.tvbox canvas{display:block;width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;border:2px solid var(--yellow);border-radius:4px}
+
+@media (max-width:520px){
+  .term-bar em{display:none}
+  .prompt .p-long{display:none}
+  .prompt .p-short{display:inline}
+}
+@media (pointer:coarse){
+  .term{font-size:.78rem}
+  .field input{font-size:16px}   /* stops iOS zooming into the field on focus */
+  .prompt{font-size:.78rem}
+}

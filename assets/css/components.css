@@ -1,0 +1,45 @@
+/* Small reusable pieces: buttons, tags, kbd, toast, color helpers */
+
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font:700 1rem/1 var(--sans);
+  padding:.9em 1.25em;
+  border:var(--bw) solid var(--ink);border-radius:10px;
+  background:var(--paper);color:var(--ink);text-decoration:none;
+  box-shadow:var(--sh-sm);cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--shadow)}
+.btn.sm{padding:.65em .9em;font-size:.9rem;box-shadow:3px 3px 0 var(--shadow)}
+.btn.sm:hover{box-shadow:5px 5px 0 var(--shadow)}
+
+/* color helpers: must come after .btn so they win */
+.pink{background:var(--pink)} .yellow{background:var(--yellow)} .blue{background:var(--blue)}
+.mint{background:var(--mint)} .orange{background:var(--orange)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font:600 .7rem/1 var(--mono);font-stretch:85%;
+  padding:.5em .75em;border:2px solid var(--ink);border-radius:999px;
+  background:var(--paper);color:var(--ink);white-space:nowrap;
+}
+
+kbd{
+  font:600 .68rem/1 var(--mono);font-stretch:85%;
+  padding:.3em .5em;border:2px solid var(--ink);border-radius:5px;
+  background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--ink);
+}
+
+.toast{
+  position:fixed;right:18px;bottom:18px;z-index:250;max-width:calc(100% - 36px);
+  background:var(--yellow);color:var(--ink);
+  border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);
+  padding:.8em 1.1em;font-weight:700;
+  transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none;
+  transition:transform .25s var(--pop),opacity .15s;
+}
+.toast.show{transform:none;opacity:1}
+
+@media (pointer:coarse){kbd[data-kbd]{display:none}}

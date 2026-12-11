@@ -1,0 +1,26 @@
+/* Pixel cat that chases the pointer */
+
+.neko{
+  position:fixed;left:0;top:0;z-index:45;width:72px;height:48px;
+  pointer-events:none;opacity:0;transition:opacity .4s ease;will-change:transform;
+}
+.neko.on{opacity:1}
+.neko canvas{display:block;width:72px;height:48px;image-rendering:pixelated}
+.neko canvas.flip{transform:scaleX(-1)}
+.neko-bubble{
+  position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,6px) scale(.8);
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);
+  padding:.35em .6em;font:700 .72rem/1 var(--mono);font-stretch:85%;white-space:nowrap;
+  opacity:0;transition:opacity .15s,transform .2s var(--pop);
+}
+.neko-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.neko-z{
+  position:absolute;right:2px;top:-2px;font:800 .9rem/1 var(--mono);color:var(--fg);opacity:0;
+}
+.neko.asleep .neko-z{animation:zzz 2.2s ease-in-out infinite}
+@keyframes zzz{
+  0%{opacity:0;transform:translate(0,8px) scale(.7)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(10px,-22px) scale(1.2)}
+}
+@media print{.neko{display:none}}

@@ -1,0 +1,14 @@
+/* Scroll-reactive tech strip */
+
+.strip{
+  margin:0 -2vw;background:var(--yellow);color:var(--ink);
+  border-block:var(--bw) solid var(--ink);transform:rotate(-1.4deg);
+  overflow:hidden;position:relative;z-index:2;
+}
+.strip-track{display:flex;width:max-content;will-change:transform}
+.strip ul{display:flex;flex:none;align-items:center}
+.strip li{
+  font:800 clamp(1.3rem,2.6vw,1.9rem)/1 var(--sans);letter-spacing:-.02em;
+  padding:16px 0;white-space:nowrap;display:flex;align-items:center;
+}
+.strip li::after{content:"✱";margin:0 clamp(18px,2.4vw,32px);font-size:.8em}

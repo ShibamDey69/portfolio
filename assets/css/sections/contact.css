@@ -1,0 +1,15 @@
+/* Contact block */
+
+.contact{padding:clamp(64px,9vw,112px) 0 clamp(130px,15vw,200px)}
+.contact-box{
+  position:relative;background:var(--pink);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:18px;
+  box-shadow:14px 14px 0 var(--shadow);padding:clamp(28px,5vw,64px);display:grid;gap:26px;
+}
+.contact-box h2{font:800 clamp(2.6rem,8.5vw,7rem)/.9 var(--sans);letter-spacing:-.05em;max-width:12ch}
+.contact-box p{font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:600}
+.contact-box .cta{margin-top:0}
+.mail{
+  font:700 clamp(.85rem,1.6vw,1.05rem)/1.2 var(--mono);font-stretch:85%;
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:8px;padding:.7em 1em;
+  justify-self:start;overflow-wrap:anywhere;
+}

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shibam Dey · Backend developer</title>
+<meta name="description" content="Shibam Dey is a backend developer from Kolkata building APIs, WhatsApp bots and terminal tools with Node.js, TypeScript and C.">
+<meta name="theme-color" content="#D9D2FF">
+<meta property="og:title" content="Shibam Dey · Backend developer">
+<meta property="og:description" content="APIs, WhatsApp bots and terminal tools. Node.js, TypeScript, C.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<!-- runs before first paint so the saved theme never flashes -->
+<script>
+(function (d) {
+  d.classList.add('js');
+  try { var t = localStorage.getItem('pf-theme'); if (t) d.setAttribute('data-theme', t); } catch (e) {}
+})(document.documentElement);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wdth,wght@75..112,400..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/sections/hero.css">
+<link rel="stylesheet" href="assets/css/sections/work.css">
+<link rel="stylesheet" href="assets/css/sections/stack.css">
+<link rel="stylesheet" href="assets/css/sections/record.css">
+<link rel="stylesheet" href="assets/css/sections/contact.css">
+<link rel="stylesheet" href="assets/css/sections/footer.css">
+<link rel="stylesheet" href="assets/css/features/terminal.css">
+<link rel="stylesheet" href="assets/css/features/marquee.css">
+<link rel="stylesheet" href="assets/css/features/palette.css">
+<link rel="stylesheet" href="assets/css/features/neko.css">
+<link rel="stylesheet" href="assets/css/features/boot.css">
+<link rel="stylesheet" href="assets/css/features/canvasfx.css">
+</head>
+
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<!-- boot screen (first visit only; removed by preloader.js) -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-cols"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="boot-card">
+    <p class="boot-title">Booting Shibam</p>
+    <div class="boot-bar"><i id="bootFill"></i></div>
+    <ul class="boot-log" id="bootLog"></ul>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Shibam Dey, back to top"><b>SD</b><span>Shibam Dey</span></a>
+    <button class="btn sm menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#record">Track record</a>
+      <button class="pal-btn" id="paletteBtn" type="button">Jump to <kbd data-kbd>Ctrl K</kbd></button>
+      <a class="btn sm" href="#contact">Say hi</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="where">Kolkata, West Bengal</div>
+        <div class="name-box">
+          <h1 class="name" aria-label="Shibam Dey">
+            <span class="row" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">b</span><span style="--i:4">a</span><span style="--i:5">m</span></span>
+            <span class="row" aria-hidden="true"><span style="--i:6">D</span><span style="--i:7">e</span><span style="--i:8">y</span></span>
+          </h1>
+          <div class="burst" aria-hidden="true"><span>probably<br>meowing</span></div>
+        </div>
+        <p class="lede">Backend developer. I build APIs, WhatsApp bots and terminal tools with Node.js, TypeScript and C. Studying IT at IEM Kolkata.</p>
+        <div class="cta">
+          <a class="btn pink" href="#work">See my work</a>
+          <a class="btn" href="https://github.com/ShibamDey69" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn mint" href="mailto:shibamdey269@gmail.com">Email me</a>
+        </div>
+      </div>
+
+      <div class="hero-term">
+        <div class="term" id="term" role="region" aria-label="Interactive terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>shibam@neko: ~</span><em>Tab · ↑ · Ctrl+L</em></div>
+          <div class="term-out" id="termOut" aria-live="polite">
+            <form class="term-form" id="termForm" autocomplete="off">
+              <label class="prompt" for="termInput"><span class="p-long">shibam@neko:~$</span><span class="p-short">~$</span></label>
+              <span class="field">
+                <span class="ghost" id="termGhost" aria-hidden="true"><i></i><b></b></span>
+                <input id="termInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Type a command">
+              </span>
+              <button class="tab-btn" id="termTab" type="button" hidden aria-label="Accept suggestion">tab</button>
+            </form>
+          </div>
+        </div>
+        <div class="cmds" id="cmds" aria-label="Quick commands">
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="anif fire">anif fire</button>
+          <button type="button" data-cmd="fetch">fetch</button>
+          <button type="button" data-cmd="neko">neko</button>
+          <button type="button" data-cmd="theme">theme</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <ul><li>Node.js</li><li>TypeScript</li><li>Fastify</li><li>PostgreSQL</li><li>C</li><li>Redis</li><li>Bun</li><li>Drizzle ORM</li><li>FFMPEG</li><li>Puppeteer</li></ul>
+      <ul><li>Node.js</li><li>TypeScript</li><li>Fastify</li><li>PostgreSQL</li><li>C</li><li>Redis</li><li>Bun</li><li>Drizzle ORM</li><li>FFMPEG</li><li>Puppeteer</li></ul>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 pink r1">Things I've built</h2>
+        <p class="sec-note"><span id="repoCount">28</span> public repos on GitHub. These are the ones worth opening.</p>
+      </div>
+
+      <div class="work-grid">
+        <article class="card c-anif" data-repo="anif" data-guess="1">
+          <header class="card-bar"><span class="repo">ShibamDey69/anif</span><span class="meta" data-meta hidden></span></header>
+          <div class="card-body">
+            <h3>anif <small>C</small></h3>
+            <p>A video player for your terminal. It draws every frame as true-color ANSI art and plays the audio in sync.</p>
+            <div class="demo">
+              <canvas id="anifScreen" width="72" height="26" role="img" aria-label="Animated pixel demo, a stand-in for a video frame"></canvas>
+              <div class="player">
+                <button type="button" class="pl-btn" id="plToggle" aria-label="Pause">❚❚</button>
+                <span class="bar" aria-hidden="true"><i id="plBar"></i></span>
+                <span id="plClock" aria-hidden="true">00:00</span>
+              </div>
+              <div class="channels" id="plChannels" role="group" aria-label="Demo channels"></div>
+              <p class="hud" id="plHud" aria-live="off"></p>
+            </div>
+            <ul class="facts">
+              <li>Started as a Node.js CLI on ffmpeg and ffplay, published to npm.</li>
+              <li>Rewritten in C: threading, demuxing, decoding, ALSA playback and A/V sync are all in the source.</li>
+              <li>Installers set up ffmpeg through each system's own package manager, including winget and Homebrew.</li>
+            </ul>
+            <div class="actions">
+              <a class="btn sm mint" href="https://github.com/ShibamDey69/anif" target="_blank" rel="noopener">View on GitHub</a>
+              <span class="pushed" data-pushed></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card c-wa" data-repo="WhatsApp-Bot">
+          <header class="card-bar"><span class="repo">ShibamDey69/WhatsApp-Bot</span><span class="meta" data-meta hidden></span></header>
+          <div class="card-body">
+            <h3>WhatsApp bot <small>archived</small></h3>
+            <p>50+ commands for anime, stickers and automation. Puppeteer handles messages, FFMPEG handles media, Bun runs it.</p>
+            <ul class="tags"><li class="tag">Node.js</li><li class="tag">Puppeteer</li><li class="tag">FFMPEG</li><li class="tag">Bun</li></ul>
+            <div class="actions">
+              <a class="btn sm mint" href="https://github.com/ShibamDey69/WhatsApp-Bot" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card c-stk" data-repo="Sticker-Maker">
+          <header class="card-bar"><span class="repo">ShibamDey69/Sticker-Maker</span><span class="meta" data-meta hidden></span></header>
+          <div class="card-body">
+            <h3>Sticker Maker</h3>
+            <p>An npm package that turns images and videos into WhatsApp stickers with your own pack and author info. It ships its own ffmpeg, so there's nothing else to install.</p>
+            <ul class="tags"><li class="tag">TypeScript</li><li class="tag">FFMPEG</li><li class="tag">npm</li></ul>
+            <div class="actions">
+              <a class="btn sm yellow" href="https://github.com/ShibamDey69/Sticker-Maker" target="_blank" rel="noopener">View on GitHub</a>
+              <a class="btn sm" href="https://www.npmjs.com/package/@shibam/sticker-maker" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card c-ovl" data-repo="fun_overlay">
+          <header class="card-bar"><span class="repo">ShibamDey69/fun_overlay</span><span class="meta" data-meta hidden></span></header>
+          <div class="card-body">
+            <h3>fun_overlay</h3>
+            <p>A draggable, transparent animated GIF that floats over your desktop on Wayland compositors like Hyprland. Runs as a systemd user service.</p>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">GTK</li><li class="tag">Wayland</li></ul>
+            <div class="actions">
+              <a class="btn sm orange" href="https://github.com/ShibamDey69/fun_overlay" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="more">
+        <strong>Also in the pile</strong>
+        <a class="tag" href="https://github.com/ShibamDey69/Discord-Music-Bot" target="_blank" rel="noopener">Discord-Music-Bot</a>
+        <a class="tag" href="https://github.com/ShibamDey69/medicomanager" target="_blank" rel="noopener">medicomanager</a>
+        <a class="tag" href="https://github.com/ShibamDey69/Neko-MD" target="_blank" rel="noopener">Neko-MD</a>
+        <a class="btn sm yellow" href="https://github.com/ShibamDey69?tab=repositories" target="_blank" rel="noopener">All repos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 mint r2">What I work with</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="pile"><h3>Languages</h3><ul class="tags"><li class="tag">JavaScript</li><li class="tag">TypeScript</li><li class="tag">Python</li><li class="tag">C</li><li class="tag">SQL</li></ul></div>
+        <div class="pile"><h3>Backend</h3><ul class="tags"><li class="tag">Node.js</li><li class="tag">Bun</li><li class="tag">Fastify</li><li class="tag">Express</li><li class="tag">REST APIs</li><li class="tag">WebSocket</li><li class="tag">Socket.io</li><li class="tag">JWT auth</li></ul></div>
+        <div class="pile"><h3>Data</h3><ul class="tags"><li class="tag">PostgreSQL</li><li class="tag">MongoDB</li><li class="tag">DynamoDB</li><li class="tag">Redis</li><li class="tag">Drizzle ORM</li></ul></div>
+        <div class="pile"><h3>Tooling</h3><ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">npm</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">FFMPEG</li><li class="tag">Puppeteer</li><li class="tag">Cheerio</li><li class="tag">Axios</li></ul></div>
+      </div>
+
+      <div class="langmix" id="langMix" hidden>
+        <p class="langmix-title">What my public repos are written in</p>
+        <div class="langmix-bar" id="langBar" role="img"></div>
+        <ul class="langmix-legend" id="langLegend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK RECORD -->
+  <section class="block" id="record">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 yellow r1">Track record</h2>
+      </div>
+      <div class="record">
+        <ol class="log">
+          <li>
+            <span class="date">Since Sep 2024</span>
+            <h3>Production backends</h3>
+            <p>Deployed and maintained backends for 1,000+ active users. 99.9% uptime and no critical failures over the first six months.</p>
+          </li>
+          <li>
+            <span class="date">Oct 2024</span>
+            <h3>Open-source WhatsApp bot framework</h3>
+            <p>Released it publicly. Other developers picked it up for their own automation projects.</p>
+          </li>
+          <li>
+            <span class="date">Nov 2024</span>
+            <h3>Scraping infrastructure</h3>
+            <p>Built a scraping setup that handles 10,000+ requests a day, with rate limiting, exponential backoff and detailed error logs.</p>
+          </li>
+          <li>
+            <span class="date">Ongoing</span>
+            <h3>Open-source contributions</h3>
+            <p>Patches to Node.js backend and API-optimization projects, working with developers around the world.</p>
+          </li>
+        </ol>
+
+        <div class="edu-col">
+          <div class="edu">
+            <span class="date">Expected 2029</span>
+            <h3>B.Tech, Information Technology</h3>
+            <p>Institute of Engineering and Management, Kolkata</p>
+          </div>
+          <div class="edu">
+            <span class="date">May 2025</span>
+            <h3>Class 12, PCM + Computer Science</h3>
+            <p>Bishnupur K.M. High School, West Bengal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Got something to build?</h2>
+        <p>Email works best. Tell me what you're making.</p>
+        <div class="mail" id="mailText">shibamdey269@gmail.com</div>
+        <div class="cta">
+          <button class="btn yellow" type="button" data-copy-email>Copy email</button>
+          <a class="btn" href="mailto:shibamdey269@gmail.com">Open mail app</a>
+          <a class="btn mint" href="https://github.com/ShibamDey69" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <canvas class="fire" id="fireCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="wordmark" aria-hidden="true">Shibam<br>Dey</p>
+        <p class="foot-tag">Backend dev in Kolkata. APIs, bots, terminal tools.</p>
+      </div>
+
+      <div>
+        <h3>Say hi</h3>
+        <ul class="foot-list">
+          <li><button class="foot-copy" type="button" data-copy-email>Copy email</button></li>
+          <li><a href="mailto:shibamdey269@gmail.com">Open mail app</a></li>
+          <li><a href="https://github.com/ShibamDey69" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>On this page</h3>
+        <ul class="foot-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#record">Track record</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Right now</h3>
+        <div class="live">
+          <div><span class="clock" id="clock">--:--:--</span><span class="pill" id="dayNight">day</span></div>
+          <div>in Kolkata (IST)</div>
+          <div>latest push: <b id="lastPush">loading…</b></div>
+          <div>public repos: <b id="footRepos">28</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-tools">
+      <div class="tool"><span>Paint the room</span><div class="swatches" id="swatches" role="group" aria-label="Color theme"></div></div>
+      <button class="chipbtn" id="catToggle" type="button" aria-pressed="false">Cat: off</button>
+      <button class="chipbtn" id="footPalette" type="button">Palette <kbd data-kbd>Ctrl K</kbd></button>
+      <button class="chipbtn totop" id="toTop" type="button">Back to top ▲</button>
+    </div>
+
+    <div class="foot-bottom">
+      <span class="cat" aria-hidden="true">(=^･ω･^=)</span>
+      <p>Hand-built with HTML, CSS and vanilla JS. No framework, no build step.</p>
+      <p>© <span id="year">2026</span> Shibam Dey</p>
+    </div>
+  </div>
+</footer>
+
+<!-- command palette -->
+<div class="pal" id="palette" hidden>
+  <div class="pal-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="palInput" type="text" placeholder="Jump to a section, change the theme, play a channel…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list">
+    <ul class="pal-list" id="palList" role="listbox" aria-label="Actions"></ul>
+    <p class="pal-hint"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> run <kbd>Esc</kbd> close</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Lenis gives the buttery scroll. If it fails to load the page falls back to native smooth scrolling. -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+<script src="assets/js/core/config.js" defer></script>
+<script src="assets/js/core/utils.js" defer></script>
+<script src="assets/js/core/toast.js" defer></script>
+<script src="assets/js/core/theme.js" defer></script>
+<script src="assets/js/core/scroll.js" defer></script>
+
+<script src="assets/js/features/nav.js" defer></script>
+<script src="assets/js/features/confetti.js" defer></script>
+<script src="assets/js/features/demos.js" defer></script>
+<script src="assets/js/features/player.js" defer></script>
+<script src="assets/js/features/commands.js" defer></script>
+<script src="assets/js/features/terminal.js" defer></script>
+<script src="assets/js/features/palette.js" defer></script>
+<script src="assets/js/features/neko.js" defer></script>
+<script src="assets/js/features/marquee.js" defer></script>
+<script src="assets/js/features/hero.js" defer></script>
+<script src="assets/js/features/footer.js" defer></script>
+<script src="assets/js/features/fire.js" defer></script>
+<script src="assets/js/features/github.js" defer></script>
+<script src="assets/js/features/preloader.js" defer></script>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
